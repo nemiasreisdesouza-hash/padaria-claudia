@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# gerados por `npm run preparar` (roda sozinho antes de `dev` e `build`)
+public/img/
+public/fontes/
+public/robots.txt
+public/sitemap.xml
+public/site.webmanifest
+assets/geradas.json
+
+.env
+*.log
+.DS_Store
