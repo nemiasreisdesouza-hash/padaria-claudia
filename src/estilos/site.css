@@ -1,0 +1,7 @@
+/* Pão Caseiro da Claudia — visual próprio, pensado primeiro para o celular. */
+@import './base.css';
+@import './abertura.css';
+@import './vitrine.css';
+@import './secoes.css';
+@import './doca.css';
+@import './comanda.css';

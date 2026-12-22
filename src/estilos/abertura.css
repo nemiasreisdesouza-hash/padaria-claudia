@@ -1,0 +1,84 @@
+/* ---------- faixa de aviso (datas especiais) ---------- */
+.aviso { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 18px; background: var(--cacau-900); color: var(--creme); font-size: .88rem; font-weight: 600; }
+.aviso p { flex: 1; margin: 0; padding: 6px 0; text-align: center; line-height: 1.35; }
+.aviso button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; }
+
+/* ---------- abertura ---------- */
+.abertura { position: relative; padding: 16px 20px 6px; text-align: center; }
+.abertura__logo { position: relative; display: block; width: fit-content; margin: 0 auto; isolation: isolate; }
+.abertura__logo::before { content: ''; position: absolute; z-index: -1; inset: 8% 9% 2%; border-radius: 50%; box-shadow: 0 16px 34px 2px rgb(70 27 7 / .26); }
+.abertura__logo img { display: block; width: min(66vw, 280px); height: auto; }
+.saudacao { margin: 14px 0 2px; font-family: var(--f-mao); font-size: 1.14rem; color: var(--casca-forte); transform: rotate(-1.5deg); }
+.abertura h1 { max-width: 15ch; margin: 0 auto 10px; font-size: clamp(1.9rem, 8.4vw, 2.75rem); line-height: 1.06; letter-spacing: -.012em; }
+.abertura h1 em {
+  font-style: normal; color: var(--casca-forte);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7c20-4 38 2 58-2s38 1 58-2' fill='none' stroke='%23d49a4e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% .32em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .08em;
+}
+.abertura__sub { max-width: 34ch; margin: 0 auto 18px; color: var(--cacau-700); }
+.abertura__acoes { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.abertura__acoes .botao { min-width: min(100%, 300px); }
+
+/* ---------- a boca do forno ---------- */
+.forno { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 5; margin: 30px auto 0; }
+.forno__boca { position: absolute; inset: 7.6% 9.5% 4.4%; overflow: hidden; border-radius: 50% 50% 4px 4px / 36.6% 36.6% 4px 4px; background: #3b1a09; }
+.forno__boca picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.forno__boca::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90% 36% at 50% 108%, rgb(255 130 30 / .45), transparent 70%);
+  box-shadow: inset 0 0 36px 6px rgb(46 12 0 / .5);
+}
+.forno__arco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* o vapor só começa depois que a página carrega (abertura.js) e sobe 3 vezes */
+.vapor { position: absolute; z-index: 1; top: 17%; width: 10%; height: 27%; fill: none; stroke-linecap: round; pointer-events: none; opacity: 0; }
+.forno--quente .vapor { animation: vapor 5s ease-in-out 3; }
+.vapor path:first-child { stroke: rgb(255 248 232 / .36); stroke-width: 7; }
+.vapor path:last-child { stroke: rgb(255 250 238 / .92); stroke-width: 2.3; }
+.vapor--1 { left: 34%; }
+.forno--quente .vapor--2 { animation-delay: 1.3s; }
+.vapor--2 { left: 45%; top: 14%; }
+.forno--quente .vapor--3 { animation-delay: 2.6s; }
+.vapor--3 { left: 56%; }
+@keyframes vapor {
+  0% { opacity: 0; transform: translateY(18px) scaleY(.85); }
+  35% { opacity: .85; }
+  100% { opacity: 0; transform: translateY(-28px) scaleY(1.1); }
+}
+
+@media (max-height: 700px) and (max-width: 899px) {
+  .abertura { padding-top: 10px; }
+  .abertura__logo img { width: min(52vw, 210px); }
+  .saudacao { margin-top: 8px; }
+  .abertura h1 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
+  .abertura__sub { margin-bottom: 12px; font-size: .95rem; }
+}
+
+/* telas bem baixas (celular pequeno ou com a barra do navegador aberta): o botão precisa ficar acima da doca */
+@media (max-height: 620px) and (max-width: 899px) {
+  .aviso { font-size: .8rem; }
+  .abertura { padding-top: 6px; }
+  .abertura__logo img { width: min(38vw, 132px); }
+  .saudacao { margin: 6px 0 0; font-size: 1rem; }
+  .abertura h1 { margin-bottom: 8px; font-size: clamp(1.45rem, 6.8vw, 1.75rem); }
+  .abertura__sub { margin-bottom: 10px; font-size: .86rem; line-height: 1.4; }
+}
+
+@media (min-width: 900px) {
+  .abertura { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 40px; max-width: 1080px; margin: 0 auto; padding-top: 40px; }
+  .abertura__logo { grid-column: 1; align-self: end; }
+  .abertura__logo img { width: 330px; }
+  .abertura__texto { grid-column: 1; align-self: start; }
+  .forno { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+
+/* celular deitado: logo de um lado, texto e botão do outro */
+@media (orientation: landscape) and (max-height: 500px) {
+  .abertura { display: grid; grid-template-columns: .8fr 1.2fr; grid-template-rows: auto auto; align-items: center; column-gap: 24px; max-width: 920px; margin: 0 auto; padding-top: 8px; }
+  .abertura__logo { grid-column: 1; grid-row: 1; align-self: center; }
+  .abertura__logo img { width: min(28vw, 230px); }
+  .abertura__texto { grid-column: 2; grid-row: 1; align-self: center; }
+  .saudacao { margin-top: 0; font-size: 1rem; }
+  .abertura h1 { max-width: 20ch; margin-bottom: 8px; font-size: 1.6rem; }
+  .abertura__sub { max-width: 46ch; margin-bottom: 10px; font-size: .9rem; }
+  .forno { grid-column: 1 / -1; grid-row: 2; width: min(60%, 360px); margin: 26px auto 0; }
+}
